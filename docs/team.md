@@ -49,3 +49,8 @@ Accept the collaborator invitation if still pending. Edit the relevant page unde
 Research task completion, contribution confirmation, peer review, and product QA are distinct. Jovan's research contribution is documented; task #2 remains open. Chase's draft and commit are linked; his confirmation remains pending. The presence of issues #4–#6 does not establish a completed exchange.
 
 Product QA must record actual checks once a product exists. The checks above are planned, not completed results.
+
+
+## Review 2 planning draft — December 4, 2026
+
+Jovan selected the proposed buyer task: find a qualifying calculator and save an explicitly unconfirmed browser-only demo inquiry. The [plan](./plan.md) compares two flows, limits the feature set, specifies five stories and assigns each design/coding/test task an owner and a different reviewer. These proposed assignments refine the later-build scope above; teammate acceptance and real-peer explain-back remain pending in [#9](https://github.com/vvm3-IT/campus-marketplace/issues/9). No product implementation or tests are claimed.

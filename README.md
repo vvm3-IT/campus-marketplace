@@ -8,6 +8,7 @@ IS117 Group Business research for a proposed NJIT student marketplace.
 **Team:** Varnit Monga (@vvm3-IT), Chase Carty (@chaseac-cpu), Jovan Fernandez (@Jovandon9).
 
 ## Assignment record
+- [Review 2 — buyer-task plan, two flows and planned checks](docs/plan.md) · [planning issue #9](https://github.com/vvm3-IT/campus-marketplace/issues/9)
 - [Research and original sources](docs/research.md)
 - [Two persona hypotheses](docs/personas.md)
 - [Positioning, feature decisions, and planned checks](docs/decisions.md)

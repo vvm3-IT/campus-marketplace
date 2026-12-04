@@ -1,0 +1,111 @@
+# Review 2 — Plan — Group Business
+
+December 4, 2026 · [Planning issue #9](https://github.com/vvm3-IT/campus-marketplace/issues/9)
+
+::: info Scope and status
+Jovan selected the buyer task below after an AI suggestion. This is a plan, not implemented marketplace behavior. Team assignments are proposed for confirmation. No real peer explain-back, interviews, task results or teammate approval are claimed. Review this plan before requesting product code.
+:::
+
+## Customer, task and visible finish
+
+**Customer:** Maya, the fictional commuter buyer in [P1](./personas.md#persona-hypothesis-p1-commuter-buyer). Her needs remain hypotheses.
+
+**Goal:** find an available used calculator at or below a $30 demo budget, understand its disclosed condition and seller-proposed pickup context, and save a fictional inquiry.
+
+**Finish:** a confirmation and local history entry show the same inquiry reference, item ID/title, displayed $25 demo price, condition, pickup proposal and **Unconfirmed — demo inquiry only** status. After reloading in the same browser, the buyer can find that record. Saving does not contact a seller, reserve an item, agree a meeting, take payment or record a completed sale.
+
+Research connection: [D2](./decisions.md) informs discovery controls; [Jovan's D3](./jovan.md) distinguishes proposed pickup from agreement; D4 informs explicit condition/details. These sources establish precedents, not demand or proof of safe pickup. Existing research remains the shared foundation; a new inquiry is a bounded prototype extension, not a promised contact service.
+
+## Two routes to the same result
+
+| | A — cards then detail | B — compact list then inline detail |
+| --- | --- | --- |
+| Steps | Filter cards → open calculator detail → review facts → save demo inquiry → confirmation/history | Filter compact rows → expand calculator row → review identical facts and inquiry form → save → confirmation/history |
+| Design tradeoff | Larger image and separate review space; extra navigation | More items visible, fewer page transitions; expanded content may be harder to scan on a phone |
+| Tools | VitePress static route, shared Vue cards, detail component, filter/model module and browser storage | VitePress static route, shared Vue rows with accessible disclosure buttons, same detail/form/model/storage |
+| Keyboard plan | Named card link, logical detail heading, focus confirmation after save | Button exposes expanded state; expanded content follows its row; return focus on collapse |
+| Working choice | A is the existing team's provisional card direction; compare before choosing a launch layout | Keep B comparable; do not claim it is faster without observation |
+
+Both use the same six fictional fixtures, copy, prices, filters, validation, inquiry record and history. Only presentation/navigation differ. No backend or external service is needed. Use system fonts and repository SVG sample illustrations.
+
+## Clickable GitHub Pages plan
+
+Keep the current documentation homepage and add planned routes under this site's existing base:
+
+- `/campus-marketplace/demo-a.html`: cards and filters.
+- `/campus-marketplace/demo-detail.html?item=calc-01&from=a`: detail and inquiry; use an allowlisted item ID, never private values in a URL.
+- `/campus-marketplace/demo-b.html`: compact list and expandable details.
+- `/campus-marketplace/demo-history.html`: shared local inquiry history.
+- `/campus-marketplace/plan.html`: this plan, checks and later build links.
+
+These demo routes are planned and not linked as working pages. Navigation will include A, B, history and the plan, plus a clear sample-data banner. Existing GitHub Actions will build and publish VitePress to GitHub Pages. Retain dead-link checking and verify generated routes and assets before publishing. Setup remains `npm install`, `npm run docs:dev`, `npm run docs:build`.
+
+## Small feature boundary and fixtures
+
+Build only buyer discovery, detail, local inquiry save and shared history in A/B. Defer seller accounts, listing uploads/editing, real messages, payments, bookings, email verification, ratings and delivery. Existing seller work remains useful research and fixture/detail design; deferral is not rejection.
+
+Fixture plan: six clearly fictional listings with immutable IDs and supplied facts. Include calc-01: used calculator, $25, Available, visible casing scratch and supplied functional limitation, generic seller-proposed public pickup area, no time so **Time to be agreed** appears. Also include a calculator above $30, a sold calculator, a cheaper book, a lamp and an available calculator with no area. No invented campus-approved place. Prices and condition are demo facts only; validation does not verify an item's actual condition.
+
+## Five user stories and acceptance steps
+
+1. **As a buyer, I can narrow available listings to a relevant item.** Open either route, choose Calculators and maximum price 30, then search calculator. Expect only available fixtures matching all controls, with result count and clear/reset. Try a nonsense query: expect zero results and recovery, not a fabricated match. Sold and over-budget fixtures stay excluded.
+
+2. **As a buyer, I can understand what is offered before inquiring.** Open/expand calc-01. Expect matching ID/title, $25 demo price, condition/defect details, Available text and seller-proposed pickup labels. Missing time says Time to be agreed; missing area says Area not supplied. Neither is presented as a confirmed meeting, inspected place or safety guarantee.
+
+3. **As a buyer, I can correct an inquiry before saving.** With calc-01 open, submit without a fictional alias; expect a linked field error, focus at the first invalid field and no record. Correct to Demo Buyer. Alias is trimmed, 1–40 characters; optional fictional note is limited to 120. Reject whitespace-only alias and over-limit values. Keep valid input and unresolved errors visible. Do not ask for contact details, addresses or personal schedules.
+
+4. **As a buyer, I can save and find the same inquiry after reload.** Save once in A, note reference and $25, reload in the same browser and open History. Expect exact reference, item snapshot, price and Unconfirmed status; B sees the same history. Repeat B's task with a new reference. Disable duplicate submission until a deliberate new inquiry action. If storage is blocked, corrupt or full, show a useful error and no success claim.
+
+5. **As a buyer, I can complete the task on a phone and keyboard and control my demo data.** At 390 × 844 and 320px widths, use controls without horizontal page scrolling; inspect expanded B details and long reference wrapping. Use Tab/Shift+Tab, Enter/Space, visible focus, labeled inputs and disclosure states; confirmation receives focus. Open each nav/detail/history link. Cancel clearing history: records remain. Confirm Clear demo inquiries: only this demo's storage key is removed; after reload history is empty. Run removal tests only in a disposable test browser.
+
+## JavaScript data and privacy plan
+
+Use one shared localStorage key, `campus-marketplace:demo-inquiries:v1`, versioned JSON containing at most 20 records. Each record stores a generated reference (Web Crypto UUID), ISO timestamp, layout A/B, fixture ID plus title/price-cents/condition/pickup snapshot, fictional alias and optional fictional note, and fixed status unconfirmed-demo. Totals are not computed because this is a single-item inquiry, not checkout; the displayed demo price must match the saved price snapshot exactly.
+
+Read and validate schema/types/lengths on load; render text as text, not raw HTML. Catch read/write/quota errors. Preserve unreadable data instead of silently overwriting it; offer an explicit scoped clear confirmation. Reject additional saves at the limit with guidance. Do not persist draft input. Explain that browser data is user-editable, browser-only and not a reliable transaction ledger.
+
+Use only supplied fictional data. Show guidance before input: no real name, email, phone, address, exact schedule, payment or sensitive information. No server submission, analytics, accounts or third-party form service in this slice. Same-origin scripts may read localStorage, so minimization is essential; local storage is not a confidentiality guarantee. Clear only this key with confirmation. Private browsing/device changes/site-data removal can hide or remove history.
+
+## Brand and honest persuasion
+
+Carry [the existing direction](./design.md) into both routes: paper #f3f0e9, ink #253b37, muted #52645d, lavender #dce0ed, sage #d9e2df; Georgia headings, system sans-serif controls, calm spacing and clear text status. Keep contrast/focus checks in light/dark modes. Preserve the independent-campus notice and avoid NJIT endorsement.
+
+Provide condition and pickup guidance before any inquiry as a proposed **reciprocity** application. Review/preview helps informed choice; it alone is not evidence of commitment and consistency. Do not add a forced pledge just to claim a second principle. No ratings, urgency, savings claims, verified badges or safety promises without evidence. This clarification is an AI recommendation for the team's review, not Varnit's confirmed theory explanation.
+
+## Fair assignments — proposed, not accepted
+
+| Task | Owner | Different reviewer | Review evidence |
+| --- | --- | --- | --- |
+| A/B browse layout, tokens, six-fixture dataset and filtering implementation; focused filter tests | Varnit | Chase | Both route results match fixtures; no-results/reset and phone scan check |
+| Shared detail/condition and inquiry form states, validation implementation; error/recovery tests | Chase | Jovan | Missing/whitespace/long entries, preserved input, disclosed defects and matching detail values |
+| Pickup/status labels, shared save/history implementation; persistence and privacy tests | Jovan | Varnit | Proposed versus agreed explanation, exact reload reference/price, failure/clear controls and privacy review |
+| Integrate docs/Pages routes and build artifact checks | Varnit | Jovan | Production build, all expected routes/assets and nav links |
+| Coordinate a real peer explain-back; record own plan decisions | Jovan | Chase | Actual peer words/paraphrase, confusion and revision/retry |
+| Run integrated keyboard/phone journey in A/B | Chase | Varnit | Actual device/browser, actions, observed outcomes and unresolved defects |
+
+Each member has design, coding and focused test work plus cross-review. Owners should confirm availability and adjust workload in #9 before code; no teammate consent or completed contribution is inferred from this table. Shared tests supplement cross-review.
+
+## AI review one decision at a time
+
+1. **Task boundary:** AI suggested P1's calculator inquiry; Jovan selected this buyer task. Benefit: discovery and pickup uncertainty connect to existing research. Limit: demand remains untested.
+2. **Route/design choice:** next review A's cards/detail versus B's list/inline with identical fixtures. Team should revise the comparison and choose a working build direction in #9 before requesting code.
+3. **Data/privacy:** review the exact fields and unconfirmed meaning; remove anything unnecessary before implementation.
+4. **Acceptance and work split:** confirm five stories, scope and owner/reviewer table. Then request the bounded build. Record actual choices and reasons; do not present this AI draft as teammates' decisions.
+
+No product code is requested or implemented by this planning update.
+
+## Real peer explain-back — pending
+
+Give a real classmate this plan and ask: “Who is the customer, what do they want to do, and what will they see when finished? What is saved, and what still has not happened?” Let them explain before correcting or coaching. Record reviewer name with consent, date, their actual paraphrase, confusing point, team decision/reason and linked revision. Ask the same reviewer to explain again after revision; keep #9 open until actual evidence exists. A roleplayed critique may generate ideas but must be labeled simulation and cannot fill this section.
+
+## Measurement plan — not collected
+
+Measure **unassisted task completion**: participant finds the qualifying calculator, saves a demo inquiry and locates its exact reference and $25 after reload. Record completion yes/no plus the step of first hesitation in a manual, de-identified observation sheet and use a stopwatch for optional elapsed time. Counterbalance A/B order when there are multiple consenting participants. No tracker or production analytics is needed. Small classroom observations cannot establish general preference or demand. Report counts with denominator, not unsupported conversion claims.
+
+## Plan verification and open work
+
+Documentation review should check both flows have the same endpoint, each story has steps/result, storage and failure semantics are explicit, all tasks have different reviewers, and build versus research evidence is separated. The documentation build verifies links/rendering only; it does not run the planned product stories.
+
+Pending: route/design choice, privacy-field review, teammate acceptance, actual peer explain-back and any resulting revision/retry, then product code and real checks. [Shared research](./research.md), [team tracker](./team.md), and [verification record](./verification.md) remain authoritative for prior work.
+
+**Observed documentation check, December 4:** VitePress 1.6.4 production build passed locally using the repository's existing dependency installation. This verifies generation/dead-link checks, not the planned product journeys. Team and peer approvals remain pending.

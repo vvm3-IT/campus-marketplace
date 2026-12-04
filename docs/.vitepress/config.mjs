@@ -10,12 +10,13 @@ export default defineConfig({
     logo: '/mark.svg',
     nav: [
       { text: 'Research', link: '/research' },
+      { text: 'Plan', link: '/plan' },
       { text: 'Decisions', link: '/decisions' },
       { text: 'Team', link: '/team' }
     ],
     sidebar: [
       { text: 'Start here', items: [{ text: 'Project overview', link: '/' }, { text: 'Research & sources', link: '/research' }] },
-      { text: 'Shape the idea', items: [{ text: 'Persona hypotheses', link: '/personas' }, { text: 'Positioning & features', link: '/decisions' }, { text: 'Brand & design', link: '/design' }] },
+      { text: 'Shape the idea', items: [{ text: 'Review 2 — Plan', link: '/plan' }, { text: 'Persona hypotheses', link: '/personas' }, { text: 'Positioning & features', link: '/decisions' }, { text: 'Brand & design', link: '/design' }] },
       { text: 'Shared record', items: [{ text: 'Team contributions', link: '/team' }, { text: "Varnit's contribution", link: '/varnit' }, { text: "Jovan's contribution", link: '/jovan' }, { text: 'Verification & AI', link: '/verification' }] }
     ],
     search: { provider: 'local' },
