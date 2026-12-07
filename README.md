@@ -1,6 +1,8 @@
 # Campus Marketplace
 
-IS117 Group Business research for a proposed NJIT student marketplace.
+IS117 Group Business research and an A/B buyer demo for a proposed NJIT student marketplace.
+
+**Build A/B:** [both live versions, setup, checks and trial record](https://vvm3-it.github.io/campus-marketplace/build.html). Fictional listings and unconfirmed browser-only inquiries; no real transactions. Other-team testing and teammate demonstrations remain pending.
 
 **Published documentation:** https://vvm3-it.github.io/campus-marketplace/  
 **Shared repository:** https://github.com/vvm3-IT/campus-marketplace
@@ -8,6 +10,7 @@ IS117 Group Business research for a proposed NJIT student marketplace.
 **Team:** Varnit Monga (@vvm3-IT), Chase Carty (@chaseac-cpu), Jovan Fernandez (@Jovandon9).
 
 ## Assignment record
+- [Review 3 — Build A/B](docs/build.md) · [#12 integration](https://github.com/vvm3-IT/campus-marketplace/issues/12) · [#13 Chase](https://github.com/vvm3-IT/campus-marketplace/issues/13) · [#14 Varnit](https://github.com/vvm3-IT/campus-marketplace/issues/14)
 - [Review 2 — buyer-task plan, two flows and planned checks](docs/plan.md) · [planning issue #9](https://github.com/vvm3-IT/campus-marketplace/issues/9)
 - [Research and original sources](docs/research.md)
 - [Two persona hypotheses](docs/personas.md)

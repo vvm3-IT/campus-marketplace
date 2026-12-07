@@ -3,6 +3,8 @@
 Updated December 7, 2026 · [Planning issue #9](https://github.com/vvm3-IT/campus-marketplace/issues/9)
 
 ::: info Scope and status
+**Build update:** the [Review 3 record](./build.md) links the implemented static A/B prototype and separates observed checks from pending team trials. Earlier future-tense statements below preserve the plan as written; see Build for current behavior.
+
 Jovan selected the buyer task below after an AI suggestion. This is a plan, not implemented marketplace behavior. Team assignments are proposed for confirmation. No real peer explain-back, interviews, task results or teammate approval are claimed. Review this plan before requesting product code.
 :::
 

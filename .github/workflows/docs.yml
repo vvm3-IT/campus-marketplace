@@ -22,9 +22,12 @@ jobs:
           node-version: 22
       - run: npm install --no-audit --no-fund
       - run: npm run docs:build
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
       - name: Verify required published pages
         run: |
-          for page in index research personas decisions design team varnit verification; do
+          for page in index research personas decisions design team varnit verification plan build demo-a demo-b demo-detail demo-history; do
             test -s "docs/.vitepress/dist/$page.html"
           done
           test -d docs/.vitepress/dist/assets
