@@ -56,6 +56,19 @@ The GitHub workflow builds documentation, checks required pages/assets, runs mod
 
 **Observed December 7:** production documentation build, five model tests and all eight Chromium browser tests passed locally. The browser tests ran in isolated test contexts and covered both versions, including 320/390px overflow and axe checks. An initial test exposed a generic error for corrupt JSON; the model now reports unreadable history without overwriting it. Initial ambiguous test locators were scoped to the expanded item. Production CI/publication and live inquiry references will be recorded in #12. These results are assistant checks, not another team's observations.
 
+## Published live check — December 7
+
+[Production build, five model tests, eight browser tests and GitHub Pages deployment passed](https://github.com/vvm3-IT/campus-marketplace/actions/runs/47881618561).
+
+Codex started at this Build record and opened A on the first click, filtered calculator / Calculators / $30, opened Study calculator, reviewed its condition/proposed pickup and saved. After reloading the detail page and opening Inquiry history, the exact reference and $25.00 remained. B repeated the same task using inline details at a 390 × 844 viewport. After reload, shared History displayed both records with the same item snapshot and unconfirmed labels. Existing records were not cleared.
+
+| Live flow | Reference copied from confirmation and found after reload | Price |
+| --- | --- | --- |
+| A | `CM-8BAD1690-55FD-4F76-AB60-990828DCBEB1` | $25.00 |
+| B | `CM-A9205104-68BD-4084-8724-3FA3D416C4B2` | $25.00 |
+
+Desktop A and phone B/details/history were visually inspected. At the phone history check, document and scroll widths both measured 375 CSS pixels; no horizontal overflow was observed. References wrapped within the card. Build-record and A/B/history navigation opened the expected pages. These are assistant observations, not another team's trial or teammate demonstrations.
+
 ## Launch choice and rationale
 
 **Assistant's provisional launch recommendation: A.** Dedicated detail space keeps condition, limitations and pickup proposals together and gives the buyer a deliberate review step. B reduces navigation and shows more items at once, but expanded details lengthen a dense list on a phone. These are design reasons, not measured preference. Jovan's final selection/reason and the other team's preference remain pending; do not attribute this choice to teammates.
