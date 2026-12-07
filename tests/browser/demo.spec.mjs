@@ -8,7 +8,7 @@ async function openItem(page,route){
  await expect(page.locator('#result-count')).toHaveText('2 available sample items.');
  if(route==='a')await page.getByRole('link',{name:'View Study calculator',exact:true}).click();
  else await page.locator('summary').filter({hasText:'Study calculator'}).click();
- await expect((route==='b'?page.locator('details[open]'):page.locator('main')).getByText('Time to be agreed',{exact:true})).toBeVisible();
+ await expect((route==='b'?page.locator('details[open]'):page.locator('main')).getByText('No pickup time proposed',{exact:true})).toBeVisible();
  await page.getByRole('button',{name:'Review demo inquiry',exact:true}).click();
 }
 for(const route of ['a','b']){
