@@ -7,6 +7,9 @@ hero:
   tagline: The shared IS117 record — original sources, honest assumptions, and the decisions shaping a marketplace for NJIT students.
   actions:
     - theme: brand
+      text: Review 2 Plan
+      link: /plan
+    - theme: alt
       text: Explore the research
       link: /research
     - theme: alt
