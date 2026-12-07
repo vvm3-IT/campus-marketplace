@@ -153,3 +153,29 @@ December 7, 2026 · Prepared with Codex at Jovan's request to address [#10](http
 **Outstanding evidence:** a real classmate must explain the customer, task, visible finish and meaning of saving without coaching. Record only consented actual observations in #10; then decide how to handle confusion, link any revision, and ask the same person to retry. Varnit must review this contribution before closure. No explanation, consent, retry or approval is supplied on anyone's behalf.
 
 **Documentation verification, December 7:** the current VitePress production build passed locally with the revised plan and tracker. This verifies documentation generation; product tests and human review remain unrun/pending.
+
+## Chase — paper walkthrough and detail/preview checks (#11, #9)
+
+December 7, 2026 · Codex-assisted planning contribution on Chase’s behalf. This section records a paper review and proposed acceptance criteria, not a personal demonstration, observed product result, teammate approval, or classmate explain-back. See the separate Review 3 record for implementation evidence.
+
+**Same task for both routes.** Maya, the fictional commuter buyer, needs to find the available $25 Study calculator within a $30 budget, understand its condition and proposed pickup, save an unconfirmed demo inquiry, and find the same reference and price after reloading.
+
+- **A (cards → detail):** Apply the calculator category, $30 maximum, and calculator query. Open the named $25 card. The card helps identify the item; the separate detail page gives the scratch, functional limitation, and seller’s pickup proposal room to sit together before the review button. Then preview, save, reload, and open history.
+- **B (list → inline):** Apply the same filters, then expand the $25 row to read the same condition and pickup facts. Preview, save, and retrieve the same type of record. The shorter path preserves the result-list context, but the expanded row pushes other items down and can be harder to scan on a narrow screen.
+- **Paper recommendation:** Use A as the provisional choice for finding condition and pickup. A predictable detail destination makes the disclosures easier to read together; the tradeoff is an extra page transition and a return trip to compare items. B may be faster, but that is a question for the trial, not an observed result.
+
+**Cross-review of Varnit’s discovery plan.** Keep the same fictional data and combine category, maximum price, and query with AND logic on both pages. The planned result for Calculators + $30 + calculator is only `calc-01` ($25) and `calc-02` ($28), with a count of two. Keep the above-budget and sold fixtures out; name the exact $25 item in the task so the $28 distractor is fair. Check no-match copy and a keyboard-usable Reset that restores defaults and returns focus to Search. Treat a negative/invalid budget as a field error, not as zero matches; correcting it should recompute results without clearing the other filters.
+
+**Assignment and expected states.** Confirm the proposed Chase slice as shared detail, condition/defect, preview, and item-eligibility/error checks, with Jovan as reviewer. Keep Varnit on discovery and Jovan on pickup/status and save/history. Keep Demo Buyer fixed and display-only; there is no name or note entry to validate.
+
+| Situation | Planned result in A and B |
+| --- | --- |
+| No selection, unknown ID, or sold fixture | Do not allow saving. Explain the item is missing or unavailable and provide a way back to eligible results. Preserve inquiry history and show no success/reference. |
+| Missing seller pickup area or time | Show an explicit missing-value label; do not invent a place, time, or agreement. Missing optional pickup context does not block an otherwise eligible inquiry. |
+| Correct the invalid selection | Choose the available $25 item and reopen preview. The eligibility error clears, the new item and supplied disclosures appear, and cancellation still writes nothing. |
+| Confirm the valid preview once | Show one unique reference and matching item snapshot, $25 demo price and unconfirmed status. On same-browser reload, find that exact record in history. Rapid repeat activation must not duplicate it. No message, reservation, agreed meeting, or payment. |
+| Storage is blocked, unreadable, or full | Keep the preview or give a clear recovery path. Do not show success, invent a reference, or overwrite unreadable history. |
+
+**Planned keyboard and phone checks.** In A, use visible focus and a clearly named card link; check that the detail heading and facts appear in useful order. In B, activate the named disclosure with Enter/Space, check whether expanded/collapsed state is announced, and check focus stays predictable when it closes. In both, traverse filters, reset, preview, Cancel/Save and History with Tab/Shift+Tab; Escape/Cancel returns to the opener, success moves focus to confirmation, and errors are perceivable. At 320px and 390 × 844, check label/readability, tap separation, expanded B rows, dialog buttons, reference wrapping and no horizontal overflow. Record browser, viewport or physical device, steps, and observed results under Review 3. These are planned checks in this paper record.
+
+**Review gate.** Jovan should recheck the scope split, the invalid → corrected → saved path, and whether both routes describe the same disclosures and unconfirmed outcome. Record actual feedback and any linked change/retry in #11 before closing; a documentation build or assistant checks do not fulfill the real-peer requirement.
