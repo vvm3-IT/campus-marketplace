@@ -1,6 +1,6 @@
 # Review 2 — Plan — Group Business
 
-December 4, 2026 · [Planning issue #9](https://github.com/vvm3-IT/campus-marketplace/issues/9)
+Updated December 7, 2026 · [Planning issue #9](https://github.com/vvm3-IT/campus-marketplace/issues/9)
 
 ::: info Scope and status
 Jovan selected the buyer task below after an AI suggestion. This is a plan, not implemented marketplace behavior. Team assignments are proposed for confirmation. No real peer explain-back, interviews, task results or teammate approval are claimed. Review this plan before requesting product code.
@@ -10,7 +10,7 @@ Jovan selected the buyer task below after an AI suggestion. This is a plan, not 
 
 **Customer:** Maya, the fictional commuter buyer in [P1](./personas.md#persona-hypothesis-p1-commuter-buyer). Her needs remain hypotheses.
 
-**Goal:** find an available used calculator at or below a $30 demo budget, understand its disclosed condition and seller-proposed pickup context, and save a fictional inquiry.
+**Goal:** find the available $25 used calculator within a $30 demo budget, understand its disclosed condition and seller-proposed pickup context, and save a fictional inquiry.
 
 **Finish:** a confirmation and local history entry show the same inquiry reference, item ID/title, displayed $25 demo price, condition, pickup proposal and **Unconfirmed — demo inquiry only** status. After reloading in the same browser, the buyer can find that record. Saving does not contact a seller, reserve an item, agree a meeting, take payment or record a completed sale.
 
@@ -44,7 +44,7 @@ These demo routes are planned and not linked as working pages. Navigation will i
 
 Build only buyer discovery, detail, local inquiry save and shared history in A/B. Defer seller accounts, listing uploads/editing, real messages, payments, bookings, email verification, ratings and delivery. Existing seller work remains useful research and fixture/detail design; deferral is not rejection.
 
-Fixture plan: six clearly fictional listings with immutable IDs and supplied facts. Include calc-01: used calculator, $25, Available, visible casing scratch and supplied functional limitation, generic seller-proposed public pickup area, no time so **Time to be agreed** appears. Also include a calculator above $30, a sold calculator, a cheaper book, a lamp and an available calculator with no area. No invented campus-approved place. Prices and condition are demo facts only; validation does not verify an item's actual condition.
+Fixture plan: six clearly fictional listings with immutable IDs and supplied facts. Include calc-01: used calculator, $25, Available, visible casing scratch and supplied functional limitation, generic seller-proposed public pickup area, no time so **Time to be agreed** appears. Also include a calculator above $30, a sold calculator, a cheaper book, a lamp and an available $28 calculator with no area. No invented campus-approved place. Prices and condition are demo facts only; validation does not verify an item's actual condition.
 
 ## Five user stories and acceptance steps
 
@@ -52,7 +52,7 @@ Fixture plan: six clearly fictional listings with immutable IDs and supplied fac
 
 2. **As a buyer, I can understand what is offered before inquiring.** Open/expand calc-01. Expect matching ID/title, $25 demo price, condition/defect details, Available text and seller-proposed pickup labels. Missing time says Time to be agreed; missing area says Area not supplied. Neither is presented as a confirmed meeting, inspected place or safety guarantee.
 
-3. **As a buyer, I can correct an inquiry before saving.** With calc-01 open, submit without a fictional alias; expect a linked field error, focus at the first invalid field and no record. Correct to Demo Buyer. Alias is trimmed, 1–40 characters; optional fictional note is limited to 120. Reject whitespace-only alias and over-limit values. Keep valid input and unresolved errors visible. Do not ask for contact details, addresses or personal schedules.
+3. **As a buyer, I can review an inquiry before saving.** Open the preview for calc-01 and check the item, $25 price, pickup proposal and unconfirmed status. The preview shows a fixed Demo Buyer label and has no text fields. Cancel and check that history is unchanged. Reopen the preview and confirm once. An invalid or sold item ID should show a clear error and create no record.
 
 4. **As a buyer, I can save and find the same inquiry after reload.** Save once in A, note reference and $25, reload in the same browser and open History. Expect exact reference, item snapshot, price and Unconfirmed status; B sees the same history. Repeat B's task with a new reference. Disable duplicate submission until a deliberate new inquiry action. If storage is blocked, corrupt or full, show a useful error and no success claim.
 
@@ -60,11 +60,11 @@ Fixture plan: six clearly fictional listings with immutable IDs and supplied fac
 
 ## JavaScript data and privacy plan
 
-Use one shared localStorage key, `campus-marketplace:demo-inquiries:v1`, versioned JSON containing at most 20 records. Each record stores a generated reference (Web Crypto UUID), ISO timestamp, layout A/B, fixture ID plus title/price-cents/condition/pickup snapshot, fictional alias and optional fictional note, and fixed status unconfirmed-demo. Totals are not computed because this is a single-item inquiry, not checkout; the displayed demo price must match the saved price snapshot exactly.
+Use one shared localStorage key, `campus-marketplace:demo-inquiries:v1`, versioned JSON containing at most 20 records. Each record stores a generated reference (Web Crypto UUID), ISO timestamp, layout A/B, fixture ID plus title/price-cents/condition/pickup snapshot, and fixed status unconfirmed-demo. Totals are not computed because this is a single-item inquiry, not checkout; the displayed demo price must match the saved price snapshot exactly.
 
-Read and validate schema/types/lengths on load; render text as text, not raw HTML. Catch read/write/quota errors. Preserve unreadable data instead of silently overwriting it; offer an explicit scoped clear confirmation. Reject additional saves at the limit with guidance. Do not persist draft input. Explain that browser data is user-editable, browser-only and not a reliable transaction ledger.
+Read and validate schema/types/lengths on load; render text as text, not raw HTML. Catch read/write/quota errors. Preserve unreadable data instead of silently overwriting it; offer an explicit scoped clear confirmation. Reject additional saves at the limit with guidance. Render the fixed Demo Buyer label in the UI without storing it. Explain that browser data is user-editable, browser-only and not a reliable transaction ledger.
 
-Use only supplied fictional data. Show guidance before input: no real name, email, phone, address, exact schedule, payment or sensitive information. No server submission, analytics, accounts or third-party form service in this slice. Same-origin scripts may read localStorage, so minimization is essential; local storage is not a confidentiality guarantee. Clear only this key with confirmation. Private browsing/device changes/site-data removal can hide or remove history.
+Use only supplied fictional data. The preview collects no name, email, phone, address, exact schedule, payment or other personal information. No server submission, analytics, accounts or third-party form service in this slice. Same-origin scripts may read localStorage, so minimization is essential; local storage is not a confidentiality guarantee. Clear only this key with confirmation. Private browsing/device changes/site-data removal can hide or remove history.
 
 ## Brand and honest persuasion
 
@@ -77,7 +77,7 @@ Provide condition and pickup guidance before any inquiry as a proposed **recipro
 | Task | Owner | Different reviewer | Review evidence |
 | --- | --- | --- | --- |
 | A/B browse layout, tokens, six-fixture dataset and filtering implementation; focused filter tests | Varnit | Chase | Both route results match fixtures; no-results/reset and phone scan check |
-| Shared detail/condition and inquiry form states, validation implementation; error/recovery tests | Chase | Jovan | Missing/whitespace/long entries, preserved input, disclosed defects and matching detail values |
+| Shared detail/condition and inquiry preview states, item eligibility validation; error/recovery tests | Chase | Jovan | Invalid and sold item handling, cancel behavior, disclosed defects and matching detail values |
 | Pickup/status labels, shared save/history implementation; persistence and privacy tests | Jovan | Varnit | Proposed versus agreed explanation, exact reload reference/price, failure/clear controls and privacy review |
 | Integrate docs/Pages routes and build artifact checks | Varnit | Jovan | Production build, all expected routes/assets and nav links |
 | Coordinate a real peer explain-back; record own plan decisions | Jovan | Chase | Actual peer words/paraphrase, confusion and revision/retry |
@@ -100,12 +100,29 @@ Give a real classmate this plan and ask: “Who is the customer, what do they wa
 
 ## Measurement plan — not collected
 
-Measure **unassisted task completion**: participant finds the qualifying calculator, saves a demo inquiry and locates its exact reference and $25 after reload. Record completion yes/no plus the step of first hesitation in a manual, de-identified observation sheet and use a stopwatch for optional elapsed time. Counterbalance A/B order when there are multiple consenting participants. No tracker or production analytics is needed. Small classroom observations cannot establish general preference or demand. Report counts with denominator, not unsupported conversion claims.
+Measure **unassisted task completion**: participant finds the specified $25 calculator, saves a demo inquiry and locates its exact reference and $25 after reload. Record completion yes/no plus the step of first hesitation in a manual, de-identified observation sheet and use a stopwatch for optional elapsed time. Counterbalance A/B order when there are multiple consenting participants. No tracker or production analytics is needed. Small classroom observations cannot establish general preference or demand. Report counts with denominator, not unsupported conversion claims.
 
 ## Plan verification and open work
 
 Documentation review should check both flows have the same endpoint, each story has steps/result, storage and failure semantics are explicit, all tasks have different reviewers, and build versus research evidence is separated. The documentation build verifies links/rendering only; it does not run the planned product stories.
 
-Pending: route/design choice, privacy-field review, teammate acceptance, actual peer explain-back and any resulting revision/retry, then product code and real checks. [Shared research](./research.md), [team tracker](./team.md), and [verification record](./verification.md) remain authoritative for prior work.
+Pending: teammate review of the provisional cards-first choice and reduced storage fields, assignment acceptance, actual peer explain-back and any resulting revision/retry, then product code and real checks. [Shared research](./research.md), [team tracker](./team.md), and [verification record](./verification.md) remain authoritative for prior work.
 
 **Observed documentation check, December 4:** VitePress 1.6.4 production build passed locally using the repository's existing dependency installation. This verifies generation/dead-link checks, not the planned product journeys. Team and peer approvals remain pending.
+
+## Team contributions and review evidence
+
+| Member | Contribution to date | Review 2 follow-through |
+| --- | --- | --- |
+| Varnit Monga ([@vvm3-IT](https://github.com/vvm3-IT)) | [Positioning and Brand Studio adaptation](./varnit.md), shared VitePress record and AI-assisted plan revision | Own browse/filter and brand integration planning. Review Jovan’s pickup/history proposal. |
+| Chase Carty ([@chaseac-cpu](https://github.com/chaseac-cpu)) | [eBay and condition disclosure research](https://github.com/vvm3-IT/campus-marketplace/pull/8), plus [two planning suggestions](https://github.com/vvm3-IT/campus-marketplace/issues/9#issuecomment-7444525295) | [#11](https://github.com/vvm3-IT/campus-marketplace/issues/11) · Compare the layouts, confirm detail/preview checks and recheck the revisions below. |
+| Jovan Fernandez ([@Jovandon9](https://github.com/Jovandon9)) | [OfferUp pickup research](./jovan.md), buyer task choice and [initial planning draft](https://github.com/vvm3-IT/campus-marketplace/issues/9#issuecomment-7421192672) | [#10](https://github.com/vvm3-IT/campus-marketplace/issues/10) · Review pickup/history privacy and record a real classmate’s explain-back. |
+
+### Decisions from Chase’s document review
+
+1. **Accept the task clarification.** Both flows ask for the $25 calculator. Set the second available calculator at $28 so it stays a realistic distractor under the same $30 filter. The completion check now names the same $25 item as the task prompt.
+2. **Accept the privacy change.** Use a fixed Demo Buyer label and omit free text. The saved item snapshot, pickup proposal, reference and unconfirmed status meet the task goal. Check preview/cancel and item eligibility in place of text validation.
+
+Chase, please recheck the task, stories and privacy section and post the outcome in [#11](https://github.com/vvm3-IT/campus-marketplace/issues/11). The document review informed these changes. The real peer explain-back and any follow-up revision/retry will be recorded under [#10](https://github.com/vvm3-IT/campus-marketplace/issues/10). If the team is waiting on a reviewer, log the request in [#9](https://github.com/vvm3-IT/campus-marketplace/issues/9) and contact Professor Williams as directed.
+
+[Shared repository](https://github.com/vvm3-IT/campus-marketplace) · [Published project record](./index.md)
