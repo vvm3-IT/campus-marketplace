@@ -60,7 +60,7 @@ Fixture plan: six clearly fictional listings with immutable IDs and supplied fac
 
 ## JavaScript data and privacy plan
 
-Use one shared localStorage key, `campus-marketplace:demo-inquiries:v1`, versioned JSON containing at most 20 records. Each record stores a generated reference (Web Crypto UUID), ISO timestamp, layout A/B, fixture ID plus title/price-cents/condition/pickup snapshot, and fixed status unconfirmed-demo. Totals are not computed because this is a single-item inquiry, not checkout; the displayed demo price must match the saved price snapshot exactly.
+Use one shared localStorage key, `campus-marketplace:demo-inquiries:v1`, versioned JSON containing at most 20 records. Each record stores a generated reference (Web Crypto UUID), fixture ID plus title/price-cents/condition/pickup snapshot, and fixed status unconfirmed-demo. Omit timestamp and layout: neither is needed to find the same inquiry after reload; A/B observations can be noted separately without adding fields to every saved record. Totals are not computed because this is a single-item inquiry, not checkout; the displayed demo price must match the saved price snapshot exactly.
 
 Read and validate schema/types/lengths on load; render text as text, not raw HTML. Catch read/write/quota errors. Preserve unreadable data instead of silently overwriting it; offer an explicit scoped clear confirmation. Reject additional saves at the limit with guidance. Render the fixed Demo Buyer label in the UI without storing it. Explain that browser data is user-editable, browser-only and not a reliable transaction ledger.
 
@@ -126,3 +126,28 @@ Pending: teammate review of the provisional cards-first choice and reduced stora
 Chase, please recheck the task, stories and privacy section and post the outcome in [#11](https://github.com/vvm3-IT/campus-marketplace/issues/11). The document review informed these changes. The real peer explain-back and any follow-up revision/retry will be recorded under [#10](https://github.com/vvm3-IT/campus-marketplace/issues/10). If the team is waiting on a reviewer, log the request in [#9](https://github.com/vvm3-IT/campus-marketplace/issues/9) and contact Professor Williams as directed.
 
 [Shared repository](https://github.com/vvm3-IT/campus-marketplace) · [Published project record](./index.md)
+
+
+## Jovan — pickup, privacy and history review (#10) {#jovan-pickup-privacy-and-history-review-10}
+
+December 7, 2026 · Prepared with Codex at Jovan's request to address [#10](https://github.com/vvm3-IT/campus-marketplace/issues/10). This records an AI-assisted plan contribution, not an independent learner explanation, completed product work or peer acceptance.
+
+**Assignment:** retain Jovan's pickup/status and shared history slice, with Varnit as different reviewer. Review Chase's detail/preview eligibility and cancel behavior as Jovan's cross-check. Chase's own confirmation and issue #11 contribution remain his to supply.
+
+**Pickup language:** show item availability separately from inquiry state. Use **Available — sample listing**, **Seller-proposed general area**, **Time to be agreed** when no window is supplied, and **Unconfirmed — demo inquiry only**. If an area is absent, say **Area not supplied**. Saving never changes either item availability or pickup to confirmed, never notifies a seller, and never creates a reservation. Do not invent a campus-approved place or precise personal schedule. Present these same labels on detail, preview, confirmation and history.
+
+**Necessary fields:** keep reference, item ID, title/price-cents/condition/general-area/optional proposed-window snapshot, and fixed unconfirmed status. No customer identifier, free-text note, timestamp or layout is necessary for retrieval; Demo Buyer is display-only. Require reference uniqueness; validate IDs against the fixture set at save time and store only known fields. Validate loaded records without requiring that their snapshots equal future fixture edits: history shows what was saved. Missing pickup fields stay null/absent and use the explicit labels above. Never treat a snapshot or localStorage as verified inventory or a real ledger.
+
+**Reload acceptance:** save calc-01 once; record the exact reference and 2500 cents; reload and open History from A and B. The reference, $25, condition, proposal and unconfirmed state must match. Revisit through History rather than relying on the URL or an unsaved preview. A new successful explicit save gets a different reference. Repeated confirmation clicks while a save is pending must not duplicate it.
+
+**Clear acceptance:** offer Clear demo inquiries with a separate confirmation. Cancel leaves records intact, including after reload. Confirm removes only campus-marketplace:demo-inquiries:v1; unrelated keys remain untouched. History becomes empty, any stale confirmation disappears, and focus returns to a useful control. Perform this check in a disposable test browser. Corrupt schema, blocked storage, quota errors or 20-record limit produce guidance and no false success; never overwrite unreadable history automatically.
+
+**Chase preview/validation review:** accept the current fixed Demo Buyer/no-text design because buyer identity and notes are unnecessary for this demo. Validate selected fixture ID and available status before save; sold or invalid IDs create no record and show a clear error. Cancel preview creates none. Both routes must show the same supplied condition/defect information and $25 value. If storage fails, retain review context for retry and do not show a saved reference. This replaces the older alias/whitespace/length checks; those checks no longer apply when there is no text entry. Source validation does not establish real condition or trustworthiness.
+
+**Planned keyboard/phone cross-check:** in A follow the named detail link; in B expand/collapse the correct row with Enter/Space and inspect expanded state/focus return. Tab through preview, cancel, save and History; check clear confirmation/cancel and error focus. At 320px and 390 × 844, inspect condition/pickup labels, long reference wrapping and all controls without horizontal page overflow. No product checks have run because the product is not implemented.
+
+**Review decisions:** accept Chase's specific-$25 prompt and no-free-text suggestions already adopted by Varnit; remove unnecessary timestamp/layout fields; preserve proposed-versus-confirmed language; defer real contact, reservation, identity verification and syncing. Reason: the small task is retrieval of a fictional, unconfirmed inquiry, not an exchange of personal information or a transaction.
+
+**Outstanding evidence:** a real classmate must explain the customer, task, visible finish and meaning of saving without coaching. Record only consented actual observations in #10; then decide how to handle confusion, link any revision, and ask the same person to retry. Varnit must review this contribution before closure. No explanation, consent, retry or approval is supplied on anyone's behalf.
+
+**Documentation verification, December 7:** the current VitePress production build passed locally with the revised plan and tracker. This verifies documentation generation; product tests and human review remain unrun/pending.

@@ -42,7 +42,7 @@ For each review, the reviewer should post a specific observation and evidence in
 | --- | --- | --- | --- | --- |
 | Varnit | Not recorded | Not recorded | Not recorded | Pending |
 | Chase | Review request for his contribution posted in #4; no substantive reviewer observation yet | Not recorded | Not recorded | Peer review pending |
-| Jovan | No substantive review recorded in #6; research task #2 is separately documented above | Not recorded | Not recorded | Peer review pending |
+| Jovan | AI-assisted source feedback posted in [#6](https://github.com/vvm3-IT/campus-marketplace/issues/6), December 4; Chase added a matching concern | Varnit's decision/revision not yet recorded | December 7: current design still uses the disputed label; not resolved | Await Varnit response and recheck |
 
 Accept the collaborator invitation if still pending. Edit the relevant page under `docs/`, commit using your account with the task issue number, and link the change and reasoning in your assignment issue. GitHub Actions builds the documentation on pushes to main. Record class progress and participation only after it occurs. Attendance and submission remain the team's responsibility under course and university policies.
 
@@ -54,3 +54,10 @@ Product QA must record actual checks once a product exists. The checks above are
 ## Review 2 planning draft — December 4, 2026
 
 Jovan selected the proposed buyer task: find a qualifying calculator and save an explicitly unconfirmed browser-only demo inquiry. The [plan](./plan.md) compares two flows, limits the feature set, specifies five stories and assigns each design/coding/test task an owner and a different reviewer. These proposed assignments refine the later-build scope above; teammate acceptance and real-peer explain-back remain pending in [#9](https://github.com/vvm3-IT/campus-marketplace/issues/9). No product implementation or tests are claimed.
+
+
+## Jovan's Review 2 follow-through — December 7, 2026
+
+The [pickup/privacy/history plan contribution](./plan.md#jovan-pickup-privacy-and-history-review-10) addresses [#10](https://github.com/vvm3-IT/campus-marketplace/issues/10): consistent proposed/unconfirmed labels, necessary stored fields, exact reload matching, scoped clear/cancel and failure behavior, plus review of Chase's fixed-identity preview and item eligibility checks. AI assisted this documentation work at Jovan's request. The responsibilities remain pickup/status/history owned by Jovan, reviewed by Varnit; Chase's preview checked by Jovan. This is a plan, not completed implementation, a personal independent explanation or teammate approval.
+
+Real-classmate explain-back, any resulting revision/same-person retry, and Varnit's review remain pending; keep #10 open until actual evidence is recorded. Issue #6 also remains open: the current design record still calls preview commitment and consistency, and Varnit's decision/revision is absent. Do not equate a review request with acceptance.
