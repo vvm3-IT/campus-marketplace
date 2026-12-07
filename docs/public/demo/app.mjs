@@ -39,10 +39,18 @@ if(mode==='a'||mode==='b'){
   const invalid=budget!=='' && (!Number.isFinite(Number(budget))||Number(budget)<0);
   document.querySelector('#budget').setAttribute('aria-invalid',String(invalid));
   const items=filterItems({query,category,budget});document.querySelector('#result-count').textContent=invalid?'Enter a budget of zero or more.':items.length+' available sample item'+(items.length===1?'':'s')+'.';
-  document.querySelector('#results').innerHTML=items.length?items.map(x=>mode==='a'?`<article class="card">${art(x.kind)}<div class="card-body"><span class="eyebrow">${x.category}</span><h2><a href="demo-detail.html?item=${x.id}&from=a">${x.title}</a></h2><p class="price">${money(x.priceCents)}</p><p class="badge">Available — sample listing</p><p>${esc(x.condition)}</p><a class="item-link" href="demo-detail.html?item=${x.id}&from=a">View ${x.title}</a></div></article>`:`<details class="row"><summary><span><strong>${x.title}</strong><small>${x.category} · Available — sample listing</small></span><span class="price">${money(x.priceCents)}</span><span class="expand-label">View details</span></summary>${detail(x)}</details>`).join(''):'<div class="panel"><h2>No matching items</h2><p>Try a broader search or reset the filters above. No inquiry has been created.</p></div>';
+  document.querySelector('#results').innerHTML=items.length?items.map(x=>mode==='a'?`<article class="card">${art(x.kind)}<div class="card-body"><span class="eyebrow">${x.category}</span><h2><a href="demo-detail.html?item=${x.id}&from=a">${x.title}</a></h2><p class="price">${money(x.priceCents)}</p><p class="badge">Available — sample listing</p><p>${esc(x.condition)}</p><a class="item-link" href="demo-detail.html?item=${x.id}&from=a">View ${x.title}</a></div></article>`:`<details class="row"><summary><span><strong>${x.title}</strong><small>${x.category} · Available — sample listing</small></span><span class="price">${money(x.priceCents)}</span><span class="expand-label">View details</span></summary>${detail(x)}</details>`).join(''):'<div class="panel"><h2>No matching items</h2><p>Try a broader search or clear your filters to see all available sample listings.</p><button type="button" data-reset-filters>Clear all filters</button></div>';
  }
  for(const id of ['query','category','budget'])document.querySelector('#'+id).addEventListener('input',render);
- document.querySelector('#reset').addEventListener('click',()=>{for(const id of ['query','category','budget'])document.querySelector('#'+id).value='';render();document.querySelector('#query').focus();});
+ function resetFilters(){
+  for(const id of ['query','category','budget'])document.querySelector('#'+id).value='';
+  render();
+  document.querySelector('#query').focus();
+ }
+ document.querySelector('#reset').addEventListener('click',resetFilters);
+ document.querySelector('#results').addEventListener('click',event=>{
+  if(event.target.closest('[data-reset-filters]'))resetFilters();
+ });
  render();
 }else if(mode==='detail'){
  const id=new URLSearchParams(location.search).get('item');
