@@ -26,7 +26,7 @@ All six listings, prices and item descriptions are fictional. No seller is conta
 
 **Implementation choice:** standalone HTML/CSS/JavaScript modules are copied through VitePress's public directory. This replaces the plan's proposed Vue components with a smaller static app while preserving the route/task contract and shared logic. Explicit full-navigation links from this record avoid treating the standalone apps as documentation routes. No backend or new service is required.
 
-The browser stores only reference, item ID, title/price-cents/condition/proposed-area/window snapshot and fixed unconfirmed status. The Demo Buyer identity is display-only. The optional Version A message appears on the immediate confirmation screen only. No message text, timestamps or layout are stored. Read/write errors do not claim success; corrupt history is preserved until explicit scoped clearing. At most 20 records. A/B share the same origin/key; another browser/device will not show these records.
+The browser stores only reference, item ID, title/price-cents/condition/proposed-area/window snapshot and fixed unconfirmed status. The optional Version A buyer name, offer, pickup preference and note appear on the immediate confirmation screen only. History keeps the original listing price and reference. No form entries, timestamps or layout are stored. Read/write errors do not claim success; corrupt history is preserved until explicit scoped clearing. At most 20 records. A/B share the same origin/key; another browser/device will not show these records.
 
 ## Setup and publication
 
@@ -52,7 +52,7 @@ The GitHub workflow builds documentation, checks required pages/assets, runs mod
 | --- | --- |
 | S1 discovery | Model checks passed locally: calculator + Calculators + $30 yields calc-01 and calc-02; sold/over-budget excluded; zero budget/no-results covered. Browser checks are added for each version. |
 | S2 condition/pickup | Both use the same detail renderer and fictional condition/defect facts. Missing time/area labels and invalid/sold detail states are covered in browser tests. |
-| S3 review/validation | Fixed Demo Buyer. Version A accepts an optional message for the simulation. Browser tests cover cancel without mutation, invalid/sold IDs without save action, and storage failure retaining preview with no confirmation. |
+| S3 review/validation | Version A accepts an optional fictional buyer name, offer, pickup preference and message. Version B uses a fixed Demo Buyer. Browser tests cover cancel without mutation, invalid/sold IDs without save action, and storage failure retaining preview with no confirmation. |
 | S4 history | Model checks passed for exact snapshot, unique references, necessary fields, corruption preservation and 20-record limit. Browser tests cover save/reload/cross-version history and matching $25. |
 | S5 keyboard/phone/privacy | Tests cover 320/390px page overflow, skip link/focus, preview Escape/focus return, axe scans, and clear cancel/confirm with unrelated key preserved. Automated scans do not establish complete accessibility. |
 
