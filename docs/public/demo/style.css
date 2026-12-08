@@ -32,5 +32,5 @@ body:is([data-mode="a"],[data-mode="detail"]) .brand span{display:inline;font:in
 .sent-message{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--sage);padding:.8rem;border-radius:7px}
 
 .listing-photo{display:block;width:100%;height:auto;object-fit:contain;background:#ededed}
-.card>.listing-photo{height:210px;object-fit:cover}
+.card>.listing-photo{height:210px;object-fit:contain}
 .detail-content .listing-photo{max-height:360px;border-radius:10px}
