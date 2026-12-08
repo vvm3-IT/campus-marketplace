@@ -25,12 +25,20 @@ Record the browser and device, whether the classmate completed the task, and the
 | Decision and meaningful change | Pending feedback. Explain the decision in the reviewer’s issue and reference that issue in the fix commit or PR. |
 | Same classmate’s retry | Pending deployment of the fix. Ask the reviewer to post what happened on retry before closing their issue. |
 
+## Chase’s Version A simulation and history cross-check
+
+[Observed results in #18](https://github.com/vvm3-IT/campus-marketplace/issues/18#issuecomment-7502305341) · December 7, 2026 ET · assistant-run live check, desktop Chrome at 1348 × 936. This entry does not count as a classmate trial or retry.
+
+The $30 calculator filter kept the $25 Study and $28 Compact listings. The Study detail and preview disclosed a casing scratch, broken solar assist, and a proposed campus area without an agreed time or location. The new record in Inquiry History kept the exact reference, $25 listing price, condition, pickup context, and unconfirmed status after a reload. The fictional name, $23 offer, pickup preference, and note appeared on the immediate confirmation only and were not shown in the history entry.
+
+A real reviewer still needs to try the task without coaching. The simulation suggests checking whether a reviewer interprets the optional fields as a real message or the missing time as an arrangement. No peer findings, changes based on peer feedback, or retries have been logged. The team was asked on #18 to identify an outside-team reviewer or coordinate with Professor Williams.
+
 ## Team contributions and cross-checks
 
 | Member | Documented contribution | Review 4 cross-check |
 | --- | --- | --- |
 | Varnit Monga · [@vvm3-IT](https://github.com/vvm3-IT) | [Research, positioning and Brand Studio adaptation](./varnit.md). Prepared the Improve checkpoint with Codex. | Check Chase’s listing detail and preview, including matching price and condition. Record actual result and browser here. Pending. |
-| Chase Carty · [@chaseac-cpu](https://github.com/chaseac-cpu) | [Seller research and persona contribution](https://github.com/vvm3-IT/campus-marketplace/pull/8). Link current detail/preview work in [#18](https://github.com/vvm3-IT/campus-marketplace/issues/18). | Verify Jovan’s pickup/history flow on reload and record what persisted. Pending in #18. |
+| Chase Carty · [@chaseac-cpu](https://github.com/chaseac-cpu) | [Seller research and persona contribution](https://github.com/vvm3-IT/campus-marketplace/pull/8). [Assistant-assisted detail/preview follow-up (PR #15)](https://github.com/vvm3-IT/campus-marketplace/pull/15), separate from the initial integration and from this live build. | [Pickup/history cross-check on #18](https://github.com/vvm3-IT/campus-marketplace/issues/18#issuecomment-7502305341): reference and $25 listing price matched after reload in the simulation. Human review remains pending. |
 | Jovan Fernandez · [@Jovandon9](https://github.com/Jovandon9) | [Pickup research and design decision](./jovan.md). The [Build record](./build.md) documents the AI-assisted prototype integration. | Verify Varnit’s browse/filter flow with calculator, Calculators and a $30 limit. Pending in [#17](https://github.com/vvm3-IT/campus-marketplace/issues/17). |
 
 ## Setup and AI help
