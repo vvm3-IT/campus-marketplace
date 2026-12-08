@@ -4,3 +4,29 @@
 @media(max-width:800px){header{align-items:flex-start;flex-direction:column}.filters{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}.filters button{align-self:end}.detail-content{grid-template-columns:1fr 1fr;gap:1rem}}
 @media(max-width:520px){.wrap{width:calc(100% - 2rem)}.intro{padding-top:2rem}.filters,.cards,.detail-content{grid-template-columns:1fr}.panel,.row .detail-content{padding:1.1rem}.row summary{gap:.8rem;flex-wrap:wrap}.row summary>span:first-child{flex-basis:65%}.expand-label{flex-basis:100%}.filters{padding:1rem}.detail-content svg{max-height:190px}nav{gap:.7rem 1rem}.guidance{padding:1.2rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+/* Version A storefront */
+body:is([data-mode="a"],[data-mode="detail"]){--paper:#f7f8fa;--ink:#192330;--muted:#4c596a;--sage:#e9edf2;--lavender:#e9edf2;background:var(--paper)}
+body:is([data-mode="a"],[data-mode="detail"]) .demo-banner{background:#202938;color:#fff}
+body:is([data-mode="a"],[data-mode="detail"]) .brand{font:800 1.26rem/1.1 system-ui,sans-serif;letter-spacing:-.04em}
+body:is([data-mode="a"],[data-mode="detail"]) .brand span{display:inline;font:inherit;color:#a41633}
+.store-hero{margin:1.6rem 0;padding:clamp(1.4rem,4vw,3.3rem);border-radius:18px;background:radial-gradient(ellipse at top right,#812541,transparent 65%),#371d30;color:white}
+.store-hero h1{font:800 clamp(2rem,5.3vw,4rem)/1.06 system-ui,sans-serif;letter-spacing:-.05em;margin:.5rem 0}
+.store-hero p{margin:.7rem 0 0}
+[data-mode="a"] .filters{background:#fff;border-color:#d7dde6;border-radius:14px}
+[data-mode="a"] .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+[data-mode="a"] .card{background:white;border-color:#d7dde6;border-radius:14px;box-shadow:0 4px 16px #1923300d}
+[data-mode="a"] .card>svg{background:#e9edf2;height:190px;padding:0}
+[data-mode="a"] .card h2{font:700 1.15rem/1.25 system-ui,sans-serif;margin:.25rem 0}
+[data-mode="a"] .card h2 a{text-decoration:none}
+[data-mode="a"] .card h2 a:hover{text-decoration:underline}
+[data-mode="a"] .card .price{font-weight:800;margin:0;color:#8f1831}
+[data-mode="a"] .card .item-link{display:block;margin-top:1rem;border-top:1px solid #e2e6ec;padding-top:.8rem;color:#8f1831}
+[data-mode="a"] .card .badge,[data-mode="detail"] .badge{background:#e4f4eb;color:#23523b}
+[data-mode="detail"] .detail-content h2{font-family:system-ui,sans-serif}
+[data-mode="detail"] .panel{background:#fff;border-color:#d7dde6}
+[data-mode="detail"] .primary{background:#8f1831;border-color:#8f1831}
+.inquiry-message label{display:block;font-weight:700}
+.inquiry-message textarea{display:block;width:100%;margin:.35rem 0;padding:.7rem;resize:vertical;border:1px solid #758780;border-radius:7px;font:inherit;color:inherit}
+.inquiry-message .hint{margin:0;font-size:.9rem}
+.sent-message{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--sage);padding:.8rem;border-radius:7px}
