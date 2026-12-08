@@ -10,15 +10,23 @@ function detail(x){
  if(!x || !x.available)return '<div class="notice" role="alert">This sample item is missing or sold. No inquiry can be saved.</div><a href="demo-a.html">Return to available items</a>';
  return `<div class="detail-content"><div>${art(x.kind)}<p class="badge">Available — sample listing</p></div><div><h2>${esc(x.title)}</h2>${facts(x)}<p class="hint">A proposal is not an agreement. No location has been inspected or approved by this demo.</p><button class="primary" data-preview="${x.id}">Review demo inquiry</button></div></div>`;
 }
-root.innerHTML=`<div class="demo-banner">Classroom demo · Fictional listings · No seller contact, booking or payment</div><header class="wrap"><a class="brand" href="${storefront?'demo-a.html':'build.html'}">Campus<span>${storefront?' Marketplace':'Marketplace'}</span></a><nav aria-label="Demo navigation"><a href="demo-a.html" ${mode==='a'?'aria-current="page"':''}>A · Cards</a><a href="demo-b.html" ${mode==='b'?'aria-current="page"':''}>B · List</a><a href="demo-history.html" ${mode==='history'?'aria-current="page"':''}>Inquiry history</a><a href="build.html">Build record</a></nav></header><main id="main" class="wrap" tabindex="-1"></main><footer class="wrap"><p>Independent student prototype · Not affiliated with NJIT.</p><p>Fictional data only. Saved inquiries stay in this browser on this site. Clearing site data or changing devices can remove or hide them.</p><a href="research.html">Research</a> · <a href="plan.html">Plan</a> · <a href="https://github.com/vvm3-IT/campus-marketplace">Repository</a></footer><dialog id="preview" aria-labelledby="preview-title"><h2 id="preview-title">Review demo inquiry</h2><div id="preview-facts"></div>${mode==='detail'?`<div class="inquiry-message"><label for="inquiry-message">Message about this item (optional)</label><textarea id="inquiry-message" rows="3" maxlength="500" placeholder="Does the calculator come with a battery?" aria-describedby="inquiry-message-help"></textarea><p class="hint" id="inquiry-message-help">Use a sample question and leave out contact details. Your message appears on the confirmation screen only.</p></div>`:''}<p><strong>Demo Buyer</strong> · fixed fictional identity</p>${status}<p>Saving only creates a record in this browser. It does not contact a seller, reserve an item, agree a meeting, or take payment.</p><p id="save-error" role="alert"></p><div class="actions"><button id="cancel-preview">Cancel</button><button class="primary" id="save">Save demo inquiry</button></div></dialog>`;
+root.innerHTML=`<div class="demo-banner">Classroom demo · Fictional listings · No seller contact, booking or payment</div><header class="wrap"><a class="brand" href="${storefront?'demo-a.html':'build.html'}">Campus<span>${storefront?' Marketplace':'Marketplace'}</span></a><nav aria-label="Demo navigation"><a href="demo-a.html" ${mode==='a'?'aria-current="page"':''}>A · Cards</a><a href="demo-b.html" ${mode==='b'?'aria-current="page"':''}>B · List</a><a href="demo-history.html" ${mode==='history'?'aria-current="page"':''}>Inquiry history</a><a href="build.html">Build record</a></nav></header><main id="main" class="wrap" tabindex="-1"></main><footer class="wrap"><p>Independent student prototype · Not affiliated with NJIT.</p><p>Fictional data only. Saved inquiries stay in this browser on this site. Clearing site data or changing devices can remove or hide them.</p><a href="research.html">Research</a> · <a href="plan.html">Plan</a> · <a href="https://github.com/vvm3-IT/campus-marketplace">Repository</a></footer><dialog id="preview" aria-labelledby="preview-title"><h2 id="preview-title">Review demo inquiry</h2><div id="preview-facts"></div>${mode==='detail'?`<form id="inquiry-fields" class="inquiry-message" aria-describedby="inquiry-message-help">
+  <p class="hint" id="inquiry-message-help">Use fictional details. These optional fields appear on the confirmation screen only.</p>
+  <p><label for="buyer-name">Demo buyer name</label><input id="buyer-name" maxlength="60" placeholder="Alex (demo name)" autocomplete="off"></p>
+  <p><label for="offer-price">Your offer ($)</label><input id="offer-price" type="number" min="0.01" max="9999.99" step="0.01" inputmode="decimal" placeholder="Enter an amount" aria-describedby="offer-help"><span class="hint" id="offer-help">This is a proposed price for the simulation.</span></p>
+  <p><label for="pickup-time">Preferred pickup time</label><select id="pickup-time"><option value="">No preference</option><option>Weekday morning</option><option>Weekday afternoon</option><option>Weekday evening</option><option>Weekend</option></select></p>
+  <label for="inquiry-message">Question or note for the seller</label><textarea id="inquiry-message" rows="3" maxlength="500" placeholder="Would you take my offer?"></textarea>
+</form>`:'<p><strong>Demo Buyer</strong> · fixed fictional identity</p>'}${status}<p>Saving only creates a record in this browser. It does not contact a seller, reserve an item, agree a meeting, or take payment.</p><p id="save-error" role="alert"></p><div class="actions"><button id="cancel-preview">Cancel</button><button class="primary" id="save">Save demo inquiry</button></div></dialog>`;
 const main=document.querySelector('main'), dialog=document.querySelector('dialog');
+const inquiryFields=document.querySelector('#inquiry-fields');
+inquiryFields?.addEventListener('submit',event=>event.preventDefault());
 let selected=null, pending=false, saved=false, opener=null;
 function preview(id,button){
  selected=id; opener=button; saved=false;
  const item=fixtures.find(x=>x.id===id && x.available);
  document.querySelector('#preview-facts').innerHTML=item?`<h3>${esc(item.title)}</h3>${facts(item)}`:'<p>Invalid or sold item.</p>';
- const messageField=document.querySelector('#inquiry-message');
- if(messageField)messageField.value='';
+ inquiryFields?.reset();
+ if(inquiryFields && item)document.querySelector('#offer-price').placeholder=(item.priceCents/100).toFixed(2);
  document.querySelector('#save-error').textContent='';
  document.querySelector('#save').disabled=!item;
  dialog.showModal(); document.querySelector('#cancel-preview').focus();
@@ -27,12 +35,21 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-preview]')
 document.querySelector('#cancel-preview').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>{if(!saved && opener?.isConnected)opener.focus();});
 document.querySelector('#save').addEventListener('click',()=>{
- if(pending || saved)return;
+ if(pending || saved || (inquiryFields && !inquiryFields.reportValidity()))return;
  pending=true; const button=document.querySelector('#save'); button.disabled=true;
  try{
+  const buyer=document.querySelector('#buyer-name')?.value.trim() || 'Demo Buyer';
+  const offer=document.querySelector('#offer-price')?.valueAsNumber;
+  const pickupTime=document.querySelector('#pickup-time')?.value || 'No preference';
   const message=document.querySelector('#inquiry-message')?.value.trim();
+  const summary=inquiryFields?`<h3>Your inquiry details</h3><dl>
+    <div><dt>Demo buyer</dt><dd class="sent-message">${esc(buyer)}</dd></div>
+    <div><dt>Proposed offer</dt><dd>${Number.isFinite(offer)?money(Math.round(offer*100)):'No offer entered'}</dd></div>
+    <div><dt>Preferred pickup time</dt><dd>${esc(pickupTime)}</dd></div>
+  </dl>${message?`<h3>Your question or note</h3><p class="sent-message">${esc(message)}</p>`:''}`:'';
+
   const record=saveInquiry(window.localStorage,selected); saved=true;
-  dialog.close(); main.innerHTML=`<section class="panel" id="saved" tabindex="-1" aria-labelledby="saved-title"><p class="eyebrow">Saved in your browser</p><h1 id="saved-title">Your demo inquiry</h1><p class="reference">${esc(record.reference)}</p><h2>${esc(record.title)}</h2>${facts(record)}${status}${message?`<h3>Your demo message</h3><p class="sent-message">${esc(message)}</p>`:''}<p>No seller has been contacted. No pickup, reservation, payment or sale has occurred.</p><div class="actions"><a class="primary" href="demo-history.html">Find it in inquiry history</a><a href="demo-${mode==='b'?'b':'a'}.html">Start another demo inquiry</a></div></section>`;document.querySelector('#saved').focus();
+  dialog.close(); main.innerHTML=`<section class="panel" id="saved" tabindex="-1" aria-labelledby="saved-title"><p class="eyebrow">Saved in your browser</p><h1 id="saved-title">Your demo inquiry</h1><p class="reference">${esc(record.reference)}</p><h2>${esc(record.title)}</h2>${facts(record)}${status}${summary}<p>No seller has been contacted. No pickup, reservation, payment or sale has occurred.</p><div class="actions"><a class="primary" href="demo-history.html">Find it in inquiry history</a><a href="demo-${mode==='b'?'b':'a'}.html">Start another demo inquiry</a></div></section>`;document.querySelector('#saved').focus();
  }catch(error){document.querySelector('#save-error').textContent='Could not save. '+(error.message.startsWith('Unreadable')||error.message.startsWith('Demo history')||error.message.startsWith('This sample')?error.message:'Allow browser storage and try again. No inquiry is confirmed.');button.disabled=false;}
  finally{pending=false;}
 });
