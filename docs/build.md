@@ -26,7 +26,7 @@ All six listings, prices and item descriptions are fictional. No seller is conta
 
 **Implementation choice:** standalone HTML/CSS/JavaScript modules are copied through VitePress's public directory. This replaces the plan's proposed Vue components with a smaller static app while preserving the route/task contract and shared logic. Explicit full-navigation links from this record avoid treating the standalone apps as documentation routes. No backend or new service is required.
 
-The browser stores only reference, item ID, title/price-cents/condition/proposed-area/window snapshot and fixed unconfirmed status. The optional Version A buyer name, offer, pickup preference and note appear on the immediate confirmation screen only. History keeps the original listing price and reference. No form entries, timestamps or layout are stored. Read/write errors do not claim success; corrupt history is preserved until explicit scoped clearing. At most 20 records. A/B share the same origin/key; another browser/device will not show these records.
+History stores the original listing price, condition, proposed pickup and reference. Version A also saves the optional fictional buyer name, proposed offer, pickup preference and note. The offer appears alongside the original price. Version B uses its fixed Demo Buyer. Both layouts share the same browser-only history, with a limit of 20 records. Older entries contain the listing snapshot only. Read/write errors preserve saved history until explicitly cleared.
 
 ## Setup and publication
 
