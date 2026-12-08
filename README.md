@@ -1,5 +1,7 @@
 # Campus Marketplace
 
+**Class presentation:** [Open Version A](https://vvm3-it.github.io/campus-marketplace/presentation.html) to browse listings and run the simulated buyer inquiry.
+
 **Review 4:** [Improve](https://vvm3-it.github.io/campus-marketplace/improve.html)
 
 IS117 Group Business research and an A/B buyer demo for a proposed NJIT student marketplace.
