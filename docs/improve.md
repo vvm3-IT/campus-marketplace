@@ -38,3 +38,12 @@ Record the browser and device, whether the classmate completed the task, and the
 Use Node 22 or newer. Run `npm install`, then `npm run docs:dev` and use the printed URL. Run `npm run docs:build` and `npm test` before publishing. The [Build record](./build.md#setup-and-publication) includes the Chromium setup and browser test command.
 
 Codex helped integrate the original demo and tests and prepared this documentation and the Review 4 teammate issues. The [baseline checks](./build.md#checks-and-actual-results) cover the two demo flows. Review 4 still needs the real observation, a linked change, the same reviewer’s retry and each member’s cross-check. If the team is waiting on the classmate, record the invitation and contact Professor Williams.
+
+
+## December 9 — retain filters when comparing items (#20)
+
+**Assistant-run customer walkthrough:** search calculator, choose Calculators and $30, open Study calculator, then choose Back to cards. Before the fix, all three controls reset and five items returned instead of the same two calculators. The shopper had to repeat the search to compare the alternative.
+
+**Decision: fix.** Remember query/category/budget separately for A and B in this tab's session storage. Returning to cards or reloading restores the shortlist; Reset filters and Clear all filters remove it. Session storage failure must leave browsing usable. This adds no inquiry data and does not retain optional inquiry form entries. Query text is limited to 200 characters and never transmitted to a seller. The footer explains the behavior.
+
+[Issue #20](https://github.com/vvm3-IT/campus-marketplace/issues/20) records the baseline, linked change, checks and deployed retry. This improvement comes from an assistant-run walkthrough, not an outside-team participant. Existing real-person feedback/retry requirements remain pending. Regression cases cover both layouts, reset/clear after reload, independent A/B filters and unavailable session storage.
